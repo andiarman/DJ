@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090B0F;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-led {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark Studio Tactile Surfaces */
+.console-panel {
+  background-color: #12161F;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px -12px rgba(0, 0, 0, 0.75);
+}
+
+.console-inset {
+  background-color: #0B0E14;
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Active-Only Glow (strictly applied to active playing/engaged controls) */
+.glow-cyan {
+  box-shadow: 0 0 16px -2px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.glow-sunset {
+  box-shadow: 0 0 16px -2px rgba(244, 114, 182, 0.42), 0 0 12px -4px rgba(251, 146, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Custom Crossfader */
+.dj-crossfader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dj-crossfader:focus {
+  outline: none;
+}
+
+.dj-crossfader::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.45) 0%, #161b26 50%, rgba(251, 146, 60, 0.45) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.dj-crossfader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 30px;
+  margin-top: -12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background-image:
+    linear-gradient(90deg, transparent 45%, #f8fafc 46%, #f8fafc 54%, transparent 55%),
+    linear-gradient(180deg, #3b4454 0%, #1c222d 50%, #11151d 100%);
+  transition: transform 0.08s ease, border-color 0.15s ease;
+}
+
+.dj-crossfader::-webkit-slider-thumb:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.04);
+}
+
+.dj-crossfader::-moz-range-track {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.45) 0%, #161b26 50%, rgba(251, 146, 60, 0.45) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.dj-crossfader::-moz-range-thumb {
+  width: 28px;
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-image:
+    linear-gradient(90deg, transparent 45%, #f8fafc 46%, #f8fafc 54%, transparent 55%),
+    linear-gradient(180deg, #3b4454 0%, #1c222d 50%, #11151d 100%);
+}
+
+/* Pitch / Tempo Slider */
+.dj-pitch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dj-pitch-slider:focus {
+  outline: none;
+}
+
+.dj-pitch-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #090B0F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.dj-pitch-slider.cyan::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 211, 238, 0.75);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  background-image:
+    linear-gradient(90deg, transparent 42%, #22d3ee 44%, #22d3ee 56%, transparent 58%),
+    linear-gradient(180deg, #334155 0%, #0f172a 100%);
+}
+
+.dj-pitch-slider.sunset::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 146, 60, 0.8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  background-image:
+    linear-gradient(90deg, transparent 42%, #fb923c 44%, #f472b6 56%, transparent 58%),
+    linear-gradient(180deg, #334155 0%, #0f172a 100%);
+}
+
+.dj-pitch-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #090B0F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dj-pitch-slider.cyan::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 211, 238, 0.75);
+  background-image:
+    linear-gradient(90deg, transparent 42%, #22d3ee 44%, #22d3ee 56%, transparent 58%),
+    linear-gradient(180deg, #334155 0%, #0f172a 100%);
+}
+
+.dj-pitch-slider.sunset::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 146, 60, 0.8);
+  background-image:
+    linear-gradient(90deg, transparent 42%, #fb923c 44%, #f472b6 56%, transparent 58%),
+    linear-gradient(180deg, #334155 0%, #0f172a 100%);
+}

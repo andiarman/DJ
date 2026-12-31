@@ -1,0 +1,11 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+yt-dlp>=2025.1.15
+pydantic>=2.9.0
+python-multipart>=0.0.12
+imageio-ffmpeg>=0.5.1
+
+# Optional AI 4-Stem Separation (uncomment or install separately if needed):
+# demucs>=4.0.1
+# torch>=2.2.0
+# torchaudio>=2.2.0

@@ -1,0 +1,25 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Runtime cache & SQLite WAL
+backend/cache/*
+!backend/cache/.gitkeep
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
