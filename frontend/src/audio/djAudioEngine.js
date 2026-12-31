@@ -507,7 +507,7 @@ class ProDJAudioEngine {
   async _initWorklets() {
     if (!this.ctx || !this.ctx.audioWorklet) return;
     try {
-      await this.ctx.audioWorklet.addModule('/worklets/dj-meter-processor.js');
+      await this.ctx.audioWorklet.addModule(`${import.meta.env.BASE_URL}worklets/dj-meter-processor.js`);
       this.workletLoaded = true;
 
       const masterWorklet = new AudioWorkletNode(this.ctx, 'dj-meter-processor', {
@@ -528,7 +528,7 @@ class ProDJAudioEngine {
     }
 
     try {
-      await this.ctx.audioWorklet.addModule('/worklets/pitch-shifter-processor.js');
+      await this.ctx.audioWorklet.addModule(`${import.meta.env.BASE_URL}worklets/pitch-shifter-processor.js`);
       this.keyLockWorkletLoaded = true;
     } catch {
       this.keyLockWorkletLoaded = false;
